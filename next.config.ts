@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Use static export for Cloudflare Pages
-  output: 'export',
+  // Use standalone for Cloudflare Workers with API routes
+  output: 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

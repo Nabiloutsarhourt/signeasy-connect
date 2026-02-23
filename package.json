@@ -7,12 +7,19 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "clean": "next clean"
+    "clean": "next clean",
+    "db:generate": "drizzle-kit generate --out ./drizzle --schema ./db/schema.ts",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "d1:create": "wrangler d1 create signeasy-db",
+    "d1:migrate-create": "wrangler d1 migrations create signeasy-db init",
+    "d1:migrate-apply": "wrangler d1 migrations apply signeasy-db",
+    "d1:seed": "wrangler d1 execute signeasy-db --file ./db/seed.sql"
   },
   "dependencies": {
+    "@cloudflare/workers-types": "^4.20260302.0",
     "@hookform/resolvers": "^5.2.1",
     "autoprefixer": "^10.4.21",
-    "better-sqlite3": "^12.6.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.1",

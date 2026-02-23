@@ -1,0 +1,39 @@
+-- Migration: init
+-- Created: 2026-02-23
+
+CREATE TABLE IF NOT EXISTS interpretes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  photo TEXT NOT NULL,
+  rating REAL NOT NULL DEFAULT 0,
+  reviews INTEGER NOT NULL DEFAULT 0,
+  specialties TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  distance TEXT NOT NULL,
+  price TEXT NOT NULL,
+  available INTEGER NOT NULL DEFAULT 1,
+  verified INTEGER NOT NULL DEFAULT 0,
+  bio TEXT NOT NULL,
+  diploma TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  client_id INTEGER NOT NULL,
+  interprete_id INTEGER NOT NULL,
+  date TEXT NOT NULL,
+  duration INTEGER NOT NULL DEFAULT 0,
+  price REAL NOT NULL DEFAULT 0,
+  mode TEXT NOT NULL,
+  status TEXT NOT NULL,
+  FOREIGN KEY (interprete_id) REFERENCES interpretes(id)
+);
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  session_id INTEGER NOT NULL,
+  author_id INTEGER NOT NULL,
+  content TEXT NOT NULL,
+  rating INTEGER NOT NULL,
+  FOREIGN KEY (session_id) REFERENCES sessions(id)
+);
