@@ -1,0 +1,33 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "signeasy-connect"
+type = "javascript"
+main = "index.ts"
+
+# Cloudflare Pages Configuration
+pages_build_output_dir = "out"
+
+[build]
+command = "npm run build"
+cwd = "./"
+
+[build.upload]
+format = "modules"
+
+# D1 Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "signeasy-db"
+database_id = ""
+
+# Environment Variables
+[env.production]
+name = "signeasy-connect-prod"
+routes = [
+  { pattern = "signeasyconnect.nabiloutsarhourt.workers.dev", zone_name = "" }
+]
+
+vars = { API_REST_URL = "https://api.example.com", NODE_ENV = "production" }
+
+[env.development]
+name = "signeasy-connect-dev"
+vars = { API_REST_URL = "http://localhost:3000", NODE_ENV = "development" }
