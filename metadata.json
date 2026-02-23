@@ -1,0 +1,9 @@
+{
+  "name": "SignEasy Connect",
+  "description": "Plateforme de mise en relation entre personnes sourdes/malentendantes et interprètes LSF.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "microphone"
+  ]
+}
